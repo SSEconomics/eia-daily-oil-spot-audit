@@ -39,15 +39,25 @@ Outputs are written to `clean_eia_daily/`:
 - `DCOILBRENTEU_clean_daily.csv` and `DCOILBRENTEU_missing_dates.csv`
 - `DCOILWTICO_clean_daily.csv` and `DCOILWTICO_missing_dates.csv`
 
-## Why Getting Daily Oil Data Right Matters
+## Why daily prices matter
 
-Even when the target is a monthly average price, daily oil prices are not a minor detail. Recent work shows that forecast tests built only on monthly averages are distorted by temporal aggregation (Working, 1960), while properly incorporating daily prices enables valid forecast evaluation and can **nearly halve forecast errors** relative to standard monthly-average benchmarks. Silent historical gaps of 40 to 126 trading days per year in the standard public daily series distort end-of-month sampling, daily-to-monthly aggregation checks, and long-sample out-of-sample evaluations.
+Daily prices are not a detail, even when the object of interest is a monthly average. Monthly averaging hides within-month price movements (Working, 1960). Using daily prices reduces forecast errors for the monthly real price of oil by nearly half compared with current practice (Benmoussa, Ellwanger and Snudden, 2026), and can halve the one-month-ahead mean-squared forecast error of the no-change benchmark (Ellwanger and Snudden, 2023). Monthly averaging also distorts forecast tests (Benyo, Ellwanger and Snudden, 2026; McCarthy and Snudden, 2026). Gaps in the public daily record feed straight into that work.
 
-### Further Reading & Open Datasets
+### Papers
 
-- **Daily prices & nearly halving oil forecast errors:** Benmoussa, A. A., R. Ellwanger, and S. Snudden (2026). *Carpe diem: Can daily oil prices improve model-based forecasts of the real price of crude oil?* International Journal of Forecasting, 42(1): 281–295. [DOI](https://doi.org/10.1016/j.ijforecast.2025.02.009) | [Open Access (Bank of Canada)](https://www.oar-rao.bank-banque-canada.ca/record/5641?ln=en).
-- **End-of-month spot prices & testing the random walk:** Ellwanger, R. and S. Snudden (2023a). *Forecasts of the Real Price of Oil Revisited: Do they Beat the Random Walk?* Journal of Banking and Finance, 154(106962): 1–8.
-- **Futures predictability with properly sampled spot prices:** Ellwanger, R. and S. Snudden (2023b). *Futures Prices are Useful Predictors of the Spot Price of Crude Oil.* The Energy Journal, 44(4): 45–62.
-- **Mixed-frequency daily-to-monthly forecasting (`BUMIDAS`):** Lee, Q. and S. Snudden (2025). *Bottom-Up Mixed-Frequency Data Sampling (BUMIDAS).* [SSRN 5312038](https://ssrn.com/abstract=5312038) | [Code (`SSEconomics/bumidas-stata`)](https://github.com/SSEconomics/bumidas-stata).
-- **Real-time crude oil market data & reappraisal:** Benyo, E., R. Ellwanger, and S. Snudden (2026). *A reappraisal of real-time forecasts of the real price of oil.* Economic Inquiry, 64(1): 167–176 | [Data (`SSEconomics/real-time-crude-oil-market-data`)](https://github.com/SSEconomics/real-time-crude-oil-market-data).
-- **Backcasted 1973–present EoM & monthly oil prices:** [SSEconomics/backcasted-crude-oil-prices](https://github.com/SSEconomics/backcasted-crude-oil-prices) | Full data & code index: [stephensnudden.com/data-code](https://stephensnudden.com/data-code/).
+- Benmoussa, A., R. Ellwanger, and S. Snudden (2026). Carpe Diem: Can daily oil prices improve model-based forecasts of the real price of crude oil? *International Journal of Forecasting*, 42(1), 281-295. https://doi.org/10.1016/j.ijforecast.2025.02.009
+- Ellwanger, R., and S. Snudden (2023). Forecasts of the Real Price of Oil Revisited: Do they Beat the Random Walk? *Journal of Banking & Finance*, 154, 106962. https://doi.org/10.1016/j.jbankfin.2023.106962
+- Ellwanger, R., and S. Snudden (2023). Futures Prices are Useful Predictors of the Spot Price of Crude Oil. *The Energy Journal*, 44(4), 65-82. https://doi.org/10.5547/01956574.44.4.rell
+- Benyo, E., R. Ellwanger, and S. Snudden (2026). A Reappraisal of Real-time Forecasts of the Real Price of Oil. *Economic Inquiry*, 64(1), 167-176. https://doi.org/10.1111/ecin.70009
+- McCarthy, M., and S. Snudden (2026). Predictable by Construction: Assessing Forecast Directional Accuracy of Temporal Aggregates. *Applied Economics*, 58(51), 11276-11291. https://doi.org/10.1080/00036846.2025.2564464
+
+### Related data and code
+
+- Real-time data vintages for the global crude oil market: https://github.com/SSEconomics/real-time-crude-oil-market-data
+- Monthly average and end-of-month Brent and WTI prices backcasted to 1973: https://github.com/SSEconomics/backcasted-crude-oil-prices
+- Mixed-frequency (MIDAS) commands for Stata: https://github.com/SSEconomics/bumidas-stata
+- Full index of data and code: https://stephensnudden.com/data-code/
+
+## Contact
+
+Stephen Snudden, https://stephensnudden.com. To report other affected series, open an issue.
