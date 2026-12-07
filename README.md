@@ -1,6 +1,10 @@
 # Missing Historical Daily Observations in EIA / FRED Crude Oil Spot Prices (Sept 16, 2026)
 
-**Status:** Reported to EIA (`eiainfopetroleum@eia.gov`) on December 7, 2026. This page will be updated once EIA responds or restores the missing observations.
+**Status:**
+- Reported to EIA (`eiainfopetroleum@eia.gov`, cc `infoctr@eia.gov`) on December 7, 2026.
+- `infoctr@eia.gov` responded on December 7, 2026: "We receive our spot prices ... from Revinitiv, an LSEG Business. You will have to contact them directly regarding any issues with their spot prices."
+
+Since EIA has not confirmed it will restore the missing historical observations itself, use the ALFRED recovery script below to obtain the complete daily series.
 
 ## What Happened
 
