@@ -1,0 +1,4 @@
+clean_eia_daily/
+*.csv
+__pycache__/
+*.pyc

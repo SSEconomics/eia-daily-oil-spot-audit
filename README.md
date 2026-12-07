@@ -12,11 +12,16 @@ In its **September 16, 2026** Spot Prices update, the U.S. Energy Information Ad
 | **WTI, Cushing** | `RWTC` | `DCOILWTICO` | `2026-09-15` | `2026-09-16` | **743** | 2003 (111), 1999 (86), 2004 (64) | **No** (`RWTCm` unchanged) |
 
 - **Crude oil gaps**: Mostly concentrated in **1993–2006**, plus **24 days in 1986** and **40 days in 2011** for WTI. For Brent, June 1994 fell from 22 to 7 daily observations, and January 1995 fell from 21 to 7.
-- **Other petroleum spot series in `PET_PRI_SPT_S1_D.xls`**: New York No. 2 Heating Oil (1,334), Gulf Coast Jet Fuel (1,118), New York Conventional Gasoline (985), Los Angeles CARB Diesel (924), Gulf Coast Conventional Gasoline (921), Mont Belvieu Propane (457), Los Angeles RBOB (291), Gulf Coast ULSD (3), and New York ULSD (1).
-- **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised and were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages off by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **105 months for WTI** (max **`$1.67/bbl`** in May 2011). End-of-month and mid-month series are affected as well.
+- **Other petroleum spot series in `PET_PRI_SPT_S1_D.xls`**: New York No. 2 Heating Oil (`DHOILNYH`, 1,334), Gulf Coast Jet Fuel (`DJFUELUSGULF`, 1,118), New York Conventional Gasoline (`DGASNYH`, 985), Los Angeles CARB Diesel (`DDFUELLA`, 924), Gulf Coast Conventional Gasoline (`DGASUSGULF`, 921), Mont Belvieu Propane (`DPROPANEMBTX`, 457), Los Angeles RBOB (`DRGASLA`, 291), Gulf Coast ULSD (`DDFUELUSGULF`, 3), and New York ULSD (`DDFUELNYH`, 1). ALFRED dates the loss to the same September 16 update for eight of these, with the same counts. The exception is Los Angeles RBOB: FRED's `DRGASLA` ends on September 9, 2026 and has not been updated since, so it is still complete on FRED and truncated only in the EIA file.
+- **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages off by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **104 months for WTI** (max **`$1.67/bbl`** in May 2011). End-of-month and mid-month series are affected as well.
 
 ### Quick Sanity Check
 Count the daily observations in **1994–1995**: a complete file has **505** for Brent and **503** for WTI; a truncated file has **265** and **434**.
+
+### See It in Two Links
+Both links download Brent for June 1994 from ALFRED. Nothing to install.
+- As published on September 15, 2026, all 22 daily prices: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-15&cosd=1994-06-01&coed=1994-06-30
+- As published on September 16, 2026, 7 prices and 15 blanks: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-16&cosd=1994-06-01&coed=1994-06-30
 
 ![Missing daily observations by year and monthly average distortion](eia_missing_daily_obs.png)
 
@@ -29,15 +34,36 @@ pip install pandas
 python check_eia_daily_vintages.py
 ```
 
+The run ends with one line per series. On December 7, 2026 they read:
+
+```
+RESULT DCOILBRENTEU: 890 days in the 2026-09-15 vintage are missing from current FRED (890 when reported on December 7, 2026)
+RESULT DCOILWTICO: 743 days in the 2026-09-15 vintage are missing from current FRED (743 when reported on December 7, 2026)
+```
+
+To recover the product series as well, pass their FRED ids, or `all` for all 11:
+
+```bash
+python check_eia_daily_vintages.py --series all
+```
+
 To also audit a local EIA `PET_PRI_SPT_S1_D.xls` file (requires `xlrd` or `openpyxl`):
 
 ```bash
 python check_eia_daily_vintages.py --eia-file PET_PRI_SPT_S1_D.xls
 ```
 
+With no internet access where the code runs, which is common when an AI assistant runs it in a sandbox, run the script once: the error message lists the addresses to open and the file name to save each one under. Then point the script at that folder:
+
+```bash
+python check_eia_daily_vintages.py --local FOLDER
+```
+
 Outputs are written to `clean_eia_daily/`:
 - `DCOILBRENTEU_clean_daily.csv` and `DCOILBRENTEU_missing_dates.csv`
 - `DCOILWTICO_clean_daily.csv` and `DCOILWTICO_missing_dates.csv`
+
+Tested on Linux with Python 3.8 to 3.14 and pandas 1.3 to 3.0.
 
 ## Why daily prices matter
 
