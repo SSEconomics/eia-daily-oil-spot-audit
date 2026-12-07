@@ -13,7 +13,7 @@ In its **September 16, 2026** Spot Prices update, the U.S. Energy Information Ad
 
 - **Crude oil gaps**: Mostly concentrated in **1993–2006**, plus **24 days in 1986** and **40 days in 2011** for WTI. For Brent, June 1994 fell from 22 to 7 daily observations, and January 1995 fell from 21 to 7.
 - **Other petroleum spot series in `PET_PRI_SPT_S1_D.xls`**: New York No. 2 Heating Oil (1,334), Gulf Coast Jet Fuel (1,118), New York Conventional Gasoline (985), Los Angeles CARB Diesel (924), Gulf Coast Conventional Gasoline (921), Mont Belvieu Propane (457), Los Angeles RBOB (291), Gulf Coast ULSD (3), and New York ULSD (1).
-- **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised and still equal the mean of the complete daily series. Anyone computing monthly averages from the current daily files gets historical monthly averages off by more than `$0.05/bbl` in **109 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **105 months for WTI** (max **`$1.67/bbl`** in May 2011). End-of-month and mid-month series are affected as well.
+- **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised and were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages off by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **105 months for WTI** (max **`$1.67/bbl`** in May 2011). End-of-month and mid-month series are affected as well.
 
 ### Quick Sanity Check
 Count the daily observations in **1994–1995**: a complete file has **505** for Brent and **503** for WTI; a truncated file has **265** and **434**.
