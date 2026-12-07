@@ -3,7 +3,7 @@ last intact ALFRED vintage (2026-09-15), list missing dates, and export
 clean stitched daily CSVs. No API key required.
 
 Authors:
-    Stephen Snudden & Gemini (reviewed by Fable 5.2)
+    Stephen Snudden & Gemini Neon 4 (reviewed by Claude Fable 5.2)
 
 Links:
     Website:     https://stephensnudden.com
