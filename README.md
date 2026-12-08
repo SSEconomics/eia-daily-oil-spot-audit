@@ -1,10 +1,10 @@
-# Missing Historical Daily Observations in EIA / FRED Crude Oil Spot Prices (Sept 16, 2026)
+# Missing Historical Observations in EIA / FRED Daily Spot Prices (Sept 16, 2026)
 
-Since its September 16, 2026 update, EIA's daily spot price file (`PET_PRI_SPT_S1_D.xls`) no longer includes **7,667 historical daily prices** across its 11 series, including **890 days for Brent** and **743 for WTI**. The gaps run from 1986 to early 2015, mostly 1993 to 2006. FRED mirrors the file, so `DCOILBRENTEU` and `DCOILWTICO` have the same gaps. Prices on the remaining days are unchanged. EIA has confirmed the gaps and is looking into them, with no timeline (see Status).
+Since EIA's September 16, 2026 update, **9,000+ historical daily prices** are missing from EIA's daily spot price files. The petroleum file (`PET_PRI_SPT_S1_D.xls`) no longer includes **7,667 historical daily prices** across its 11 series, including **890 days for Brent** and **743 for WTI**. Natural gas is affected too: the Henry Hub spot price (`NG_PRI_FUT_S1_D.xls`) is missing **1,768 days**. The gaps run from 1986 to early 2015, mostly 1993 to 2006. FRED mirrors the files, so `DCOILBRENTEU`, `DCOILWTICO` and `DHHNGSP` have the same gaps. Prices on the remaining days are unchanged. EIA has confirmed the petroleum gaps and is looking into them, with no timeline (see Status).
 
 ## Why This Matters
 
-EIA documents its weekly, monthly and annual spot prices as simple averages of the daily closing prices ([EIA notes](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)). The published averages still reflect the complete history, so **the daily file no longer reproduces them**. Averages rebuilt from the current daily file differ from EIA's published series by more than 5 cents per barrel in:
+EIA documents its weekly, monthly and annual spot prices as simple averages of the daily closing prices ([EIA notes](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)). The published averages still reflect the complete history, so **the daily files no longer reproduce them**. Averages rebuilt from the current daily file differ from EIA's published series by more than 5 cents per barrel in:
 
 | Frequency | Brent | WTI |
 | :--- | :---: | :---: |
@@ -12,10 +12,12 @@ EIA documents its weekly, monthly and annual spot prices as simple averages of t
 | Monthly | 109 months (max $1.41, Sept 2001) | 105 months (max $1.67, May 2011) |
 | Annual | 12 years (max $0.52) | 15 years (max $0.97) |
 
+Measured against the complete daily history, which isolates the missing days, the monthly count is 104 for Brent and 104 for WTI. For Henry Hub, monthly averages rebuilt from the current daily file differ from EIA's published monthly series by more than 5 cents per million Btu in 66 months (max $1.64, February 2003).
+
 The gaps also affect work that never uses an average:
 
 - **End-of-period sampling.** The end-of-month price changes in 38 months for Brent and 38 for WTI, by up to $1.90/bbl, because the month's last trading day is among the missing days. Mid-month and end-of-week sampling are affected in the same way.
-- **Daily changes and volatility.** More than 500 "daily" price changes in each series now span more than one trading day, with up to eight consecutive days missing. Daily returns and volatility measures built from them are distorted.
+- **Daily changes and volatility.** More than 500 "daily" price changes in each of Brent and WTI now span more than one trading day, with up to eight consecutive days missing. Daily returns and volatility measures built from them are distorted.
 - **Automatic aggregation.** Tools that average the daily series inherit the gaps. FRED's monthly aggregation of `DCOILBRENTEU` returns $24.21 for September 2001; EIA's monthly series (`MCOILBRENTEU`) reports $25.62.
 - **Replication.** Results that use these daily series for 1986 to 2015 cannot be reproduced from a file downloaded after September 15, 2026. Two researchers who downloaded on different dates now hold different data.
 
@@ -26,22 +28,25 @@ The gaps also affect work that never uses an average:
 **Status (updated December 8, 2026):**
 - Reported to EIA on December 7, 2026. EIA replied within a day.
 - EIA's explanation: these spot prices are third-party data that EIA republishes under license. The period with the gaps was covered by an earlier agreement than the current one, which makes regenerating the full daily history difficult. EIA is looking into it and has not given a timeline.
+- The Henry Hub gap was found on December 8, 2026, after EIA's reply. That reply concerned the petroleum file.
 - As of December 8, 2026, the observations are still missing from the current FRED series.
 
-Thanks to EIA's petroleum data team for the prompt and clear response.
+Thanks to EIA's petroleum data team for the prompt and clear response, and to the St. Louis Fed: the ALFRED archive is why the complete history can still be recovered.
 
 ## What Happened
 
-In its **September 16, 2026** Spot Prices update, the U.S. Energy Information Administration (EIA) lost **7,667 historical daily observations across all 11 spot price series** in `PET_PRI_SPT_S1_D.xls`. Because FRED mirrors EIA's daily crude oil files automatically, **`DCOILBRENTEU`** and **`DCOILWTICO`** reflect the exact same gaps. Prices on all surviving dates are unchanged to the penny (`$0.0000` max difference).
+Since the **September 16, 2026** Spot Prices update of the U.S. Energy Information Administration (EIA), `PET_PRI_SPT_S1_D.xls` no longer includes **7,667 historical daily observations across all 11 spot price series**, and `NG_PRI_FUT_S1_D.xls` no longer includes **1,768 for Henry Hub natural gas**. Because FRED mirrors EIA's daily files automatically, **`DCOILBRENTEU`**, **`DCOILWTICO`** and **`DHHNGSP`** reflect the exact same gaps. Prices on all surviving dates are unchanged to the penny (`$0.0000` max difference).
 
 | Series | EIA Key | FRED ID | Last Intact Vintage | First Truncated Vintage | Missing Days | Peak Gap Years | Official Monthly Changed? |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
 | **Brent, Europe** | `RBRTE` | `DCOILBRENTEU` | `2026-09-15` | `2026-09-16` | **890** | 1995 (126), 1994 (114), 1999 (76) | **No** (`RBRTEm` unchanged) |
 | **WTI, Cushing** | `RWTC` | `DCOILWTICO` | `2026-09-15` | `2026-09-16` | **743** | 2003 (111), 1999 (86), 2004 (64) | **No** (`RWTCm` unchanged) |
+| **Henry Hub natural gas** | `RNGWHHD` | `DHHNGSP` | `2026-09-15` | `2026-09-16` | **1,768** | 2006 (191), 2004 (190), 2002 and 2003 (184 each) | **No** (`MHHNGSP` matches the complete daily history) |
 
 - **Crude oil gaps**: Mostly concentrated in **1993–2006**, plus **24 days in 1986** and **40 days in 2011** for WTI. For Brent, June 1994 fell from 22 to 7 daily observations, and January 1995 fell from 21 to 7.
 - **Other petroleum spot series in `PET_PRI_SPT_S1_D.xls`**: New York No. 2 Heating Oil (`DHOILNYH`, 1,334), Gulf Coast Jet Fuel (`DJFUELUSGULF`, 1,118), New York Conventional Gasoline (`DGASNYH`, 985), Los Angeles CARB Diesel (`DDFUELLA`, 924), Gulf Coast Conventional Gasoline (`DGASUSGULF`, 921), Mont Belvieu Propane (`DPROPANEMBTX`, 457), Los Angeles RBOB (`DRGASLA`, 291), Gulf Coast ULSD (`DDFUELUSGULF`, 3), and New York ULSD (`DDFUELNYH`, 1). ALFRED dates the loss to the same September 16 update for eight of these, with the same counts. The exception is Los Angeles RBOB: FRED's `DRGASLA` ends on September 9, 2026 and has not been updated since, so it is still complete on FRED and truncated only in the EIA file.
-- **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages off by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **104 months for WTI** (max **`$1.67/bbl`** in May 2011). End-of-month and mid-month series are affected as well.
+- **Natural gas**: Henry Hub (`DHHNGSP`) is missing 1,768 days between January 22, 1997 and July 12, 2011, 96% of them in 1997 to 2006. It is the largest gap of the 12 series. EIA publishes it in a separate file (`NG_PRI_FUT_S1_D.xls`), and ALFRED dates the loss to the same September 16 update.
+- **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages that are off, relative to the complete daily history, by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **104 months for WTI** (max **`$1.67/bbl`** in May 2011). For Henry Hub the count is **65 months** (max **`$1.64/MMBtu`** in Feb 2003). End-of-month and mid-month series are affected as well.
 
 ### Quick Sanity Check
 Count the daily observations in **1994–1995**: a complete file has **505** for Brent and **503** for WTI; a truncated file has **265** and **434**.
@@ -69,16 +74,23 @@ RESULT DCOILBRENTEU: 890 days in the 2026-09-15 vintage are missing from current
 RESULT DCOILWTICO: 743 days in the 2026-09-15 vintage are missing from current FRED (743 when reported on December 7, 2026)
 ```
 
-To recover the product series as well, pass their FRED ids, or `all` for all 11:
+To recover the other series as well, pass their FRED ids, or `all` for all 12 (the 11 petroleum series and Henry Hub natural gas):
 
 ```bash
 python check_eia_daily_vintages.py --series all
 ```
 
-To also audit a local EIA `PET_PRI_SPT_S1_D.xls` file (requires `xlrd` or `openpyxl`):
+To also audit local copies of EIA's files (requires `xlrd` or `openpyxl`):
 
 ```bash
 python check_eia_daily_vintages.py --eia-file PET_PRI_SPT_S1_D.xls
+python check_eia_daily_vintages.py --series all --eia-file PET_PRI_SPT_S1_D.xls NG_PRI_FUT_S1_D.xls
+```
+
+To redraw the chart above (requires `matplotlib`):
+
+```bash
+python check_eia_daily_vintages.py --chart
 ```
 
 With no internet access where the code runs, which is common when an AI assistant runs it in a sandbox, run the script once: the error message lists the addresses to open and the file name to save each one under. Then point the script at that folder:
@@ -90,8 +102,9 @@ python check_eia_daily_vintages.py --local FOLDER
 Outputs are written to `clean_eia_daily/`:
 - `DCOILBRENTEU_clean_daily.csv` and `DCOILBRENTEU_missing_dates.csv`
 - `DCOILWTICO_clean_daily.csv` and `DCOILWTICO_missing_dates.csv`
+- the same two files for every other series requested
 
-Tested on Linux with Python 3.8 to 3.14 and pandas 1.3 to 3.0.
+Tested on Linux with Python 3.8 to 3.14 and pandas 1.3 to 3.1.
 
 ## Why daily prices matter
 
@@ -114,4 +127,4 @@ Daily prices are not a detail, even when the object of interest is a monthly ave
 
 ## Contact
 
-Stephen Snudden, https://stephensnudden.com. To report other affected series, open an issue.
+Stephen Snudden, https://stephensnudden.com. If you find other affected daily data, open an issue.
