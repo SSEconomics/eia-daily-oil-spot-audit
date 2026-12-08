@@ -108,7 +108,7 @@ Tested on Linux with Python 3.8 to 3.14 and pandas 1.3 to 3.1.
 
 ## Why daily prices matter
 
-Daily prices are not a detail, even when the object of interest is a monthly average. Monthly averaging hides within-month price movements (Working, 1960). Using daily prices reduces forecast errors for the monthly real price of oil by nearly half compared with current practice (Benmoussa, Ellwanger and Snudden, 2026), and can halve the one-month-ahead mean-squared forecast error of the no-change benchmark (Ellwanger and Snudden, 2023). Monthly averaging also distorts forecast tests (Benyo, Ellwanger and Snudden, 2026; McCarthy and Snudden, 2026). Gaps in the public daily record feed straight into that work.
+This matters. Even when the object of interest is a monthly average, daily prices are not a detail: they are required for efficient estimates, forecasts and testing. Monthly averaging hides within-month price movements (Working, 1960). Using daily prices reduces forecast errors for the monthly real price of oil by nearly half compared with current practice (Benmoussa, Ellwanger and Snudden, 2026), and can halve the one-month-ahead mean-squared forecast error of the no-change benchmark (Ellwanger and Snudden, 2023). Without daily prices you cannot build the correct random walk null, so forecast tests find predictability that is not there (Benyo, Ellwanger and Snudden, 2026; McCarthy and Snudden, 2026). Without the days, you cannot get the months right.
 
 ### Papers
 
