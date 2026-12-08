@@ -110,8 +110,6 @@ Tested on Linux with Python 3.8 to 3.14 and pandas 1.3 to 3.1.
 
 This matters. Even when the object of interest is a monthly average, daily prices are not a detail: they are required for efficient estimates, forecasts and testing. Monthly averaging hides within-month price movements (Working, 1960). Using daily prices reduces forecast errors for the monthly real price of oil by nearly half compared with current practice (Benmoussa, Ellwanger and Snudden, 2026), and can halve the one-month-ahead mean-squared forecast error of the no-change benchmark (Ellwanger and Snudden, 2023). Without daily prices you cannot build the correct random walk null, so forecast tests find predictability that is not there (Benyo, Ellwanger and Snudden, 2026; McCarthy and Snudden, 2026). Without the days, you cannot get the months right.
 
-### Papers
-
 - Benmoussa, A., R. Ellwanger, and S. Snudden (2026). Carpe Diem: Can daily oil prices improve model-based forecasts of the real price of crude oil? *International Journal of Forecasting*, 42(1), 281-295. https://doi.org/10.1016/j.ijforecast.2025.02.009
 - Ellwanger, R., and S. Snudden (2023). Forecasts of the Real Price of Oil Revisited: Do they Beat the Random Walk? *Journal of Banking & Finance*, 154, 106962. https://doi.org/10.1016/j.jbankfin.2023.106962
 - Ellwanger, R., and S. Snudden (2023). Futures Prices are Useful Predictors of the Spot Price of Crude Oil. *The Energy Journal*, 44(4), 65-82. https://doi.org/10.5547/01956574.44.4.rell
