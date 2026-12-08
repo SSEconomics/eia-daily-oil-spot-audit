@@ -107,10 +107,10 @@ Daily prices are not a detail, even when the object of interest is a monthly ave
 
 ### Related data and code
 
-- Real-time data vintages for the global crude oil market: https://github.com/SSEconomics/real-time-crude-oil-market-data
-- Monthly average and end-of-month Brent and WTI prices backcasted to 1973: https://github.com/SSEconomics/backcasted-crude-oil-prices
+- Complete end-of-month WTI, Brent, and RAC spot prices backcasted to 1973: https://github.com/SSEconomics/backcasted-crude-oil-prices
+- Complete end-of-month spot prices and futures-based forecast curves for 17 primary commodities: https://github.com/SSEconomics/commodity-spot-and-futures-data
+- Complete daily real WTI and Brent prices, with Stata and R code: https://github.com/SSEconomics/daily-cpi
 - Mixed-frequency (MIDAS) commands for Stata: https://github.com/SSEconomics/bumidas-stata
-- Full index of data and code: https://stephensnudden.com/data-code/
 
 ## Contact
 
