@@ -4,7 +4,7 @@ Since its September 16, 2026 update, EIA's daily spot price file (`PET_PRI_SPT_S
 
 ## Why This Matters
 
-EIA documents its weekly, monthly and annual spot prices as simple averages of the daily closing prices ([EIA notes](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)). The published averages still reflect the complete history, so **the daily file no longer reproduces them**. Averages rebuilt from the current daily file differ from EIA's published series:
+EIA documents its weekly, monthly and annual spot prices as simple averages of the daily closing prices ([EIA notes](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)). The published averages still reflect the complete history, so **the daily file no longer reproduces them**. Averages rebuilt from the current daily file differ from EIA's published series by more than 5 cents per barrel in:
 
 | Frequency | Brent | WTI |
 | :--- | :---: | :---: |
