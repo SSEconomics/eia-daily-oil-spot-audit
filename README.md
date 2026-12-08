@@ -1,10 +1,34 @@
 # Missing Historical Daily Observations in EIA / FRED Crude Oil Spot Prices (Sept 16, 2026)
 
-**Status:**
-- Reported to EIA (`eiainfopetroleum@eia.gov`, cc `infoctr@eia.gov`) on December 7, 2026.
-- `infoctr@eia.gov` responded on December 7, 2026: "We receive our spot prices ... from Revinitiv, an LSEG Business. You will have to contact them directly regarding any issues with their spot prices."
+Since its September 16, 2026 update, EIA's daily spot price file (`PET_PRI_SPT_S1_D.xls`) no longer includes **7,667 historical daily prices** across its 11 series, including **890 days for Brent** and **743 for WTI**. The gaps run from 1986 to early 2015, mostly 1993 to 2006. FRED mirrors the file, so `DCOILBRENTEU` and `DCOILWTICO` have the same gaps. Prices on the remaining days are unchanged. EIA has confirmed the gaps and is looking into them, with no timeline (see Status).
 
-Since EIA has not confirmed it will restore the missing historical observations itself, use the ALFRED recovery script below to obtain the complete daily series.
+## Why This Matters
+
+EIA documents its weekly, monthly and annual spot prices as simple averages of the daily closing prices ([EIA notes](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)). The published averages still reflect the complete history, so **the daily file no longer reproduces them**. Averages rebuilt from the current daily file differ from EIA's published series:
+
+| Frequency | Brent | WTI |
+| :--- | :---: | :---: |
+| Weekly | 312 weeks | 325 weeks |
+| Monthly | 109 months (max $1.41, Sept 2001) | 105 months (max $1.67, May 2011) |
+| Annual | 12 years (max $0.52) | 15 years (max $0.97) |
+
+The gaps also affect work that never uses an average:
+
+- **End-of-period sampling.** The end-of-month price changes in 38 months for Brent and 38 for WTI, by up to $1.90/bbl, because the month's last trading day is among the missing days. Mid-month and end-of-week sampling are affected in the same way.
+- **Daily changes and volatility.** More than 500 "daily" price changes in each series now span more than one trading day, with up to eight consecutive days missing. Daily returns and volatility measures built from them are distorted.
+- **Automatic aggregation.** Tools that average the daily series inherit the gaps. FRED's monthly aggregation of `DCOILBRENTEU` returns $24.21 for September 2001; EIA's monthly series (`MCOILBRENTEU`) reports $25.62.
+- **Replication.** Results that use these daily series for 1986 to 2015 cannot be reproduced from a file downloaded after September 15, 2026. Two researchers who downloaded on different dates now hold different data.
+
+**Not affected:** EIA's published weekly, monthly and annual averages, and daily prices after February 4, 2015.
+
+**What to do:** use the last complete vintage (September 15, 2026) from the St. Louis Fed's ALFRED archive. The script below retrieves it and appends newer data. In replication files, record the download or vintage date.
+
+**Status (updated December 8, 2026):**
+- Reported to EIA on December 7, 2026. EIA replied within a day.
+- EIA's explanation: these spot prices are third-party data that EIA republishes under license. The period with the gaps was covered by an earlier agreement than the current one, which makes regenerating the full daily history difficult. EIA is looking into it and has not given a timeline.
+- As of December 8, 2026, the observations are still missing from the current FRED series.
+
+Thanks to EIA's petroleum data team for the prompt and clear response.
 
 ## What Happened
 
