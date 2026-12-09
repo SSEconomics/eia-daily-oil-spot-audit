@@ -23,7 +23,7 @@ The gaps also affect work that never uses an average:
 
 **Not affected:** EIA's published weekly, monthly and annual averages, and daily prices after February 4, 2015.
 
-**What to do:** use the last complete vintage (September 15, 2026) from the St. Louis Fed's ALFRED archive. The script below retrieves it and appends newer data. In replication files, record the download or vintage date.
+**What to do:** use the last complete vintage (September 15, 2026) from the St. Louis Fed's ALFRED archive. The script below retrieves it and appends newer data. In replication files, record the download or vintage date. EIA spot data has always been consistent with Bloomberg data, but this is no longer true. You may just want to get it directly from a primary source, such as Bloomberg.
 
 **Status (updated December 8, 2026):**
 - Reported to EIA on December 7, 2026. EIA replied within a day.
