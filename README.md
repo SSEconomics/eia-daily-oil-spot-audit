@@ -48,6 +48,13 @@ Since the **September 16, 2026** Spot Prices update of the U.S. Energy Informati
 - **Natural gas**: Henry Hub (`DHHNGSP`) is missing 1,768 days between January 22, 1997 and July 12, 2011, 96% of them in 1997 to 2006. It is the largest gap of the 12 series. EIA publishes it in a separate file (`NG_PRI_FUT_S1_D.xls`), and ALFRED dates the loss to the same September 16 update.
 - **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages that are off, relative to the complete daily history, by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **104 months for WTI** (max **`$1.67/bbl`** in May 2011). For Henry Hub the count is **65 months** (max **`$1.64/MMBtu`** in Feb 2003). End-of-month and mid-month series are affected as well.
 
+### See It in Two Links
+Both links download Brent for June 1994 from ALFRED. Nothing to install.
+- As published on September 15, 2026, all 22 daily prices: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-15&cosd=1994-06-01&coed=1994-06-30
+- As published on September 16, 2026, 7 prices and 15 blanks: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-16&cosd=1994-06-01&coed=1994-06-30
+
+![Missing daily observations by year and monthly average distortion](eia_missing_daily_obs.png)
+
 ## Futures Prices Are Also Affected
 
 EIA's futures files (`PET_PRI_FUT_S1` and `NG_PRI_FUT_S1`) have changed too. The daily files no longer include **9,855 historical daily prices** across all 24 futures series. Unlike the spot prices, the monthly files are affected as well: **272 monthly observations** are gone across 22 series. The remaining prices are unchanged.
@@ -64,13 +71,6 @@ EIA stopped updating these series on April 5, 2024, so this mainly matters for r
 | Natural Gas (`RNGC1`) | 96 | 0 | 1994-01 to 2024-04 (364) | 1994-01 to 2024-04 (364) | 0 months (0%) |
 
 *First contract of each product. Futures that stopped trading earlier (New York Harbor Regular Gasoline in 2006 and Mont Belvieu, Tx Propane in 2009) are counted in the totals but not shown. The sample columns count back from the end of the May 2026 sample. `make_futures_section.py` reproduces the table.*
-
-### See It in Two Links
-Both links download Brent for June 1994 from ALFRED. Nothing to install.
-- As published on September 15, 2026, all 22 daily prices: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-15&cosd=1994-06-01&coed=1994-06-30
-- As published on September 16, 2026, 7 prices and 15 blanks: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-16&cosd=1994-06-01&coed=1994-06-30
-
-![Missing daily observations by year and monthly average distortion](eia_missing_daily_obs.png)
 
 ## Quick Start (Recover Clean Daily Series via ALFRED)
 
