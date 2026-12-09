@@ -2,6 +2,8 @@
 
 Since EIA's September 16, 2026 update, **9,000+ historical daily prices** are missing from EIA's daily spot price files. The petroleum file (`PET_PRI_SPT_S1_D.xls`) no longer includes **7,667 historical daily prices** across its 11 series, including **890 days for Brent** and **743 for WTI**. Natural gas is affected too: the Henry Hub spot price (`NG_PRI_FUT_S1_D.xls`) is missing **1,768 days**. The gaps run from 1986 to early 2015, mostly 1993 to 2006. FRED mirrors the files, so `DCOILBRENTEU`, `DCOILWTICO` and `DHHNGSP` have the same gaps. Prices on the remaining days are unchanged. EIA has confirmed the petroleum gaps and is looking into them, with no timeline (see Status).
 
+**Why it matters for forecasts.** A short note ([PDF](EIA_gaps_inflation_note.pdf)) runs a standard daily-data forecast of U.S. CPI inflation on the complete and the incomplete files. With the incomplete files, the November 2026 forecast is a third lower (-1.2% against -0.9%, month over month, annualized) and the **December 2026 inflation forecast changes sign**. Since 2000, the two forecasts are more than half a point apart in one month in six. 
+
 ## Why This Matters
 
 EIA documents its weekly, monthly and annual spot prices as simple averages of the daily closing prices ([EIA notes](https://www.eia.gov/dnav/pet/TblDefs/pet_pri_spt_tbldef2.asp)). The published averages still reflect the complete history, so **the daily files no longer reproduce them**. Averages rebuilt from the current daily file differ from EIA's published series by more than 5 cents per barrel in:
