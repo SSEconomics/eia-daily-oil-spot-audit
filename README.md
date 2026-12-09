@@ -65,9 +65,6 @@ EIA stopped updating these series on April 5, 2024, so this mainly matters for r
 
 *First contract of each product. Futures that stopped trading earlier (New York Harbor Regular Gasoline in 2006 and Mont Belvieu, Tx Propane in 2009) are counted in the totals but not shown. The sample columns count back from the end of the May 2026 sample. `make_futures_section.py` reproduces the table.*
 
-### Quick Sanity Check
-Count the daily observations in **1994–1995**: a complete file has **505** for Brent and **503** for WTI; a truncated file has **265** and **434**.
-
 ### See It in Two Links
 Both links download Brent for June 1994 from ALFRED. Nothing to install.
 - As published on September 15, 2026, all 22 daily prices: https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DCOILBRENTEU&vintage_date=2026-09-15&cosd=1994-06-01&coed=1994-06-30
