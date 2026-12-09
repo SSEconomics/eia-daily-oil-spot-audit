@@ -1,5 +1,4 @@
-"""Check current FRED/EIA daily spot price series (Brent and WTI by default;
-also nine petroleum products and Henry Hub natural gas) against the
+"""Check current FRED/EIA daily Brent & WTI spot series against the
 last intact ALFRED vintage (2026-09-15), list missing dates, and export
 clean stitched daily CSVs. No API key required.
 
@@ -9,26 +8,22 @@ Author:
 
 Links:
     Website:     https://stephensnudden.com
-    Data & Code: https://stephensnudden.com/data-code/
     GitHub:      https://github.com/SSEconomics
     Repository:  https://github.com/SSEconomics/eia-daily-oil-spot-audit
 
 Usage:
     python check_eia_daily_vintages.py
-    python check_eia_daily_vintages.py --series all      # all 12: crude, nine products, Henry Hub natural gas
-    python check_eia_daily_vintages.py --series all --eia-file PET_PRI_SPT_S1_D.xls NG_PRI_FUT_S1_D.xls
+    python check_eia_daily_vintages.py --eia-file PET_PRI_SPT_S1_D.xls
+    python check_eia_daily_vintages.py --series all      # crude plus the nine product series
     python check_eia_daily_vintages.py --local FOLDER    # no internet: read saved CSV files
-    python check_eia_daily_vintages.py --chart           # also redraw the README chart (needs matplotlib)
 
-Expected on December 8, 2026: 890 missing days for Brent, 743 for WTI,
-and with --series all 1,768 for Henry Hub natural gas.
+Expected on December 7, 2026: 890 missing days for Brent and 743 for WTI.
 The run ends with one RESULT line per series.
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime
 import functools
 import gzip
 import http.client
@@ -44,7 +39,6 @@ import pandas as pd
 
 INTACT_VINTAGE = "2026-09-15"
 # FRED id: (EIA source key, label, days missing from FRED when reported on December 7, 2026)
-# The first 11 are in EIA's PET_PRI_SPT_S1_D file. Henry Hub is in NG_PRI_FUT_S1_D and was found on December 8, 2026.
 SERIES = {
     "DCOILBRENTEU": ("RBRTE", "Europe Brent Spot Price FOB (USD/bbl)", 890),
     "DCOILWTICO": ("RWTC", "WTI Cushing Spot Price FOB (USD/bbl)", 743),
@@ -59,9 +53,7 @@ SERIES = {
     # FRED's series ends on September 9, 2026 and has not been updated since, so FRED still has every day.
     # The EIA file lost 291 days: check it with --eia-file.
     "DRGASLA": ("EER_EPMRR_PF4_Y05LA_DPG", "Los Angeles RBOB Regular Gasoline (USD/gal)", 0),
-    "DHHNGSP": ("RNGWHHD", "Henry Hub Natural Gas Spot Price (USD/MMBtu)", 1768),
 }
-WHEN = {"DHHNGSP": "found on December 8, 2026"}  # every other series: reported on December 7, 2026
 CRUDE = ["DCOILBRENTEU", "DCOILWTICO"]
 USER_AGENT = os.environ.get(
     "HTTP_USER_AGENT",
@@ -137,13 +129,13 @@ def fetch_fred_csv(series_id: str, vintage_date: str | None = None, local: str |
     return s
 
 
-@functools.lru_cache(maxsize=4)
+@functools.lru_cache(maxsize=1)
 def _read_workbook(path: str) -> dict:
     return pd.read_excel(path, sheet_name=None, header=None)
 
 
-def load_eia_file(path: str, source_key: str) -> pd.Series | None:
-    """Read one daily series from the 'Data' sheets of an EIA daily workbook; None if it is not in the file."""
+def load_eia_file(path: str, source_key: str) -> pd.Series:
+    """Read one daily series from the 'Data' sheets of an EIA PET_PRI_SPT_S1_D workbook."""
     for sheet, d in _read_workbook(path).items():
         rows = d.index[d[0].astype(str).str.contains("Sourcekey", na=False)]
         if not str(sheet).startswith("Data") or not len(rows):
@@ -156,9 +148,9 @@ def load_eia_file(path: str, source_key: str) -> pd.Series | None:
         s.index = pd.DatetimeIndex(pd.to_datetime(d.iloc[row + 2 :, 0], errors="coerce"), name="date")
         s = s[s.index.notna()].dropna().sort_index()
         if len(s) < 2 or (s.index[-1] - s.index[0]).days / len(s) > 5:
-            raise ValueError("this is not a daily file (PET_PRI_SPT_S1_D or NG_PRI_FUT_S1_D)")
+            raise ValueError("this is not the daily file (PET_PRI_SPT_S1_D)")
         return s
-    return None
+    raise ValueError(f"series {source_key} was not found: is this PET_PRI_SPT_S1_D?")
 
 
 def report_diff(intact: pd.Series, other: pd.Series, label: str) -> pd.DatetimeIndex:
@@ -195,130 +187,16 @@ def how_to_fix(err: Exception, series: list[str], vintage: str) -> str:
     )
 
 
-def draw_chart(data: dict, path: str, as_of: datetime.date) -> None:
-    """Draw the README chart for Brent and WTI: missing days per year, and the error in rebuilt monthly averages."""
-    try:
-        import matplotlib
-
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        from matplotlib.lines import Line2D
-        from matplotlib.patches import Patch
-    except ImportError:
-        sys.exit("--chart needs matplotlib: pip install matplotlib")
-
-    def day(d) -> str:
-        return f"{d:%B} {d.day}, {d.year}"
-
-    names = {"Brent": "DCOILBRENTEU", "WTI": "DCOILWTICO"}
-    color = {"Brent": "#257de0", "WTI": "#f47230"}
-    ink, grey, rule = "#191919", "#666666", "#e7e7e7"
-    stats = {}
-    for name, seid in names.items():
-        intact, current = data[seid]
-        intact = intact.loc[: current.index.max()]
-        kept = current.loc[: intact.index.max()]
-        missing = intact.index.difference(kept.index)
-        gap = (intact.groupby(intact.index.to_period("M")).mean() - kept.groupby(kept.index.to_period("M")).mean()).abs()
-        stats[name] = (missing, gap.dropna())
-    if not any(len(missing) for missing, _ in stats.values()):
-        print("\nNo days are missing, so no chart was drawn.")
-        return
-    first = min(m.min() for m, _ in stats.values() if len(m)).year
-    last_day = max(m.max() for m, _ in stats.values() if len(m))
-    x0, x1 = first, last_day.year + 1
-
-    width, height = 1000, 900  # layout in pixels, measured from the top left; saved at twice this size
-    fig = plt.figure(figsize=(width / 100, height / 100), dpi=100, facecolor="white")
-
-    def text(x, y, s, size, weight="normal", c=ink):
-        fig.text(x / width, 1 - y / height, s, fontsize=size, fontweight=weight, color=c, ha="left", va="baseline")
-
-    def panel(top, tall, ymax, yticks, ylabels):
-        ax = fig.add_axes([70 / width, 1 - (top + tall) / height, 902 / width, tall / height])
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-        ax.spines["bottom"].set_color("#c2c2c2")
-        ax.tick_params(length=0, labelsize=11.5, labelcolor=grey, pad=6)
-        ax.set_axisbelow(True)
-        ax.yaxis.grid(True, color=rule, linewidth=0.8)
-        ax.set_xlim(x0, x1)
-        ax.set_ylim(0, ymax)
-        ax.set_yticks(yticks)
-        ax.set_yticklabels(ylabels)
-        years = list(range(x0, x1, 2))
-        ax.set_xticks([y + 0.5 for y in years])
-        ax.set_xticklabels([str(y) for y in years])
-        return ax
-
-    text(24, 42, "Historical days missing from EIA and FRED daily crude oil spot prices", 14.5, "bold")
-    text(24, 70, f"Since EIA's {day(pd.Timestamp(INTACT_VINTAGE) + pd.Timedelta(days=1))} update. "
-                 "Prices on the days that remain are unchanged.", 10.5, c=grey)
-
-    # Panel 1: missing trading days per year, Brent and WTI side by side.
-    text(24, 118, "Missing trading days per year", 12, "bold")
-    by_year = {name: pd.Series(1, index=m).groupby(m.year).sum() for name, (m, _) in stats.items()}
-    top_count = max(int(c.max()) for c in by_year.values() if len(c))
-    step = 50 if top_count > 60 else 10
-    ax = panel(136, 250, top_count * 1.12, range(0, top_count + 1, step), [str(v) for v in range(0, top_count + 1, step)])
-    for k, name in enumerate(names):
-        counts = by_year[name]
-        if not len(counts):
-            continue
-        ax.bar(counts.index + 0.5 + (k - 0.5) * 0.4, counts.values, width=0.36, color=color[name], zorder=3)
-        peak = int(counts.idxmax())
-        ax.text(peak + 0.5 + (k - 0.5) * 0.4, counts.max() + top_count * 0.02, str(int(counts.max())),
-                ha="center", va="bottom", fontsize=10.5, fontweight="bold", color=ink)
-    ax.legend(handles=[Patch(color=color[n], label=f"{n}: {len(stats[n][0]):,} days") for n in names],
-              loc="lower right", bbox_to_anchor=(1.005, 1.0), ncol=2, frameon=False, fontsize=11,
-              handlelength=0.9, handleheight=0.9, columnspacing=1.6, labelcolor=ink)
-
-    # Panel 2: error in the monthly average, Brent and WTI on one scale.
-    text(24, 472, "Error in the monthly average when rebuilt from the current daily file", 12, "bold")
-    text(24, 496, "Absolute difference from the average over the complete daily history, dollars per barrel", 10.5, c=grey)
-    worst = max((float(g.max()) for _, g in stats.values() if len(g)), default=0.0)
-    ticks = [0, 0.5, 1.0, 1.5, 2.0]
-    ax = panel(520, 250, max(2.1, worst * 1.25), ticks, ["0"] + [f"\\${v:.2f}" for v in ticks[1:]])
-    for name in names:
-        _, gap = stats[name]
-        ax.plot(gap.index.year + (gap.index.month - 0.5) / 12, gap.values, color=color[name], linewidth=1.6,
-                solid_joinstyle="round", zorder=3)
-        if len(gap) and gap.max() > 0:
-            m = gap.idxmax()
-            x = m.year + (m.month - 0.5) / 12
-            near_edge = x > x0 + 0.75 * (x1 - x0)  # no room on the right: put the label on the left
-            ax.text(x - 0.25 if near_edge else x + 0.25, gap.max(), f"\\${gap.max():.2f}, {m.strftime('%B %Y')}",
-                    ha="right" if near_edge else "left", va="center", fontsize=10.5, fontweight="bold", color=ink)
-    ax.legend(handles=[Line2D([], [], color=color[n], linewidth=2.5,
-                              label=f"{n}: off by more than 5 cents in {int((stats[n][1] > 0.05).sum())} months")
-                       for n in names],
-              loc="upper left", bbox_to_anchor=(0.0, 0.98), frameon=False, fontsize=11, handlelength=1.4, labelcolor=ink)
-
-    text(24, 840, "Source: EIA daily spot prices as mirrored by FRED (DCOILBRENTEU, DCOILWTICO), "
-                  f"current file as of {day(as_of)}.", 9, c=grey)
-    text(24, 860, f"Complete history from the St. Louis Fed's ALFRED archive, vintage {day(pd.Timestamp(INTACT_VINTAGE))}. "
-                  f"No days are missing after {day(last_day)}.", 9, c=grey)
-    text(24, 880, "github.com/SSEconomics/eia-daily-oil-spot-audit", 9, "bold", c=grey)
-    fig.savefig(path, dpi=200, facecolor="white")
-    plt.close(fig)
-    print(f"\nChart written -> {path}")
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit EIA/FRED daily spot prices against ALFRED.")
+    parser = argparse.ArgumentParser(description="Audit EIA/FRED daily crude oil spot prices against ALFRED.")
     parser.add_argument("--series", nargs="+", default=CRUDE, metavar="ID",
-                        help="FRED ids to check, or 'all' for crude, the nine product series and Henry Hub natural gas")
+                        help="FRED ids to check, or 'all' for crude plus the nine product series")
     parser.add_argument("--vintage", default=INTACT_VINTAGE, help="Intact ALFRED vintage date (YYYY-MM-DD)")
     parser.add_argument("--local", metavar="FOLDER", help="Read saved CSV files from FOLDER instead of downloading")
-    parser.add_argument("--eia-file", nargs="+", metavar="FILE",
-                        help="Optional local EIA daily files to audit: PET_PRI_SPT_S1_D and/or NG_PRI_FUT_S1_D (.xls/.xlsx)")
+    parser.add_argument("--eia-file", help="Optional local EIA PET_PRI_SPT_S1_D .xls/.xlsx file to audit")
     parser.add_argument("--out", default="clean_eia_daily", help="Output directory for exported CSVs")
-    parser.add_argument("--chart", nargs="?", const="eia_missing_daily_obs.png", metavar="FILE",
-                        help="Also draw the Brent and WTI chart (needs matplotlib); default eia_missing_daily_obs.png")
     args = parser.parse_args()
-    series = []
-    for seid in args.series:  # 'all' expands in place; other ids are kept
-        series += [s for s in (list(SERIES) if seid == "all" else [seid]) if s not in series]
+    series = list(SERIES) if "all" in args.series else args.series
 
     try:  # read everything first, so a failed download leaves nothing half written
         data = {
@@ -339,17 +217,11 @@ def main() -> None:
         missing = report_diff(intact, current, "Current FRED")
 
         if args.eia_file and eia_key:
-            found = False
-            for path in args.eia_file:
-                try:
-                    eia_s = load_eia_file(path, eia_key)
-                except (ImportError, OSError, ValueError, IndexError, KeyError) as err:
-                    sys.exit(f"Could not read {path}: {type(err).__name__}: {err}")
-                if eia_s is not None:
-                    report_diff(intact, eia_s, f"Local EIA ({path})")
-                    found = True
-            if not found:
-                print(f"  Local EIA: series {eia_key} is not in {', '.join(args.eia_file)}")
+            try:
+                eia_s = load_eia_file(args.eia_file, eia_key)
+            except (ImportError, OSError, ValueError, IndexError, KeyError) as err:
+                sys.exit(f"Could not read {args.eia_file}: {type(err).__name__}: {err}")
+            report_diff(intact, eia_s, f"Local EIA ({args.eia_file})")
 
         post_cutoff = current.loc[current.index > intact.index.max()]
         clean = pd.concat([intact, post_cutoff]).sort_index()
@@ -364,20 +236,10 @@ def main() -> None:
 
         note = f"{len(missing):,} days in the {args.vintage} vintage are missing from current FRED"
         if args.vintage == INTACT_VINTAGE and reported is not None:
-            note += f" ({reported:,} when {WHEN.get(seid, 'reported on December 7, 2026')})"
+            note += f" ({reported:,} when reported on December 7, 2026)"
             note += ": the data appear to have been restored" if reported and not len(missing) else ""
         results.append(f"RESULT {seid}: {note}")
     print("\n" + "\n".join(results))
-
-    if args.chart:
-        if not all(seid in data for seid in CRUDE):
-            sys.exit("--chart needs both DCOILBRENTEU and DCOILWTICO in --series")
-        if args.local:  # the saved files may be older than today
-            saved = [os.path.getmtime(Path(args.local) / source(seid)[1]) for seid in CRUDE]
-            as_of = datetime.date.fromtimestamp(max(saved))
-        else:
-            as_of = datetime.date.today()
-        draw_chart(data, args.chart, as_of)
 
 
 if __name__ == "__main__":
