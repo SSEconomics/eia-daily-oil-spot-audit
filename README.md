@@ -23,15 +23,21 @@ The gaps also affect work that never uses an average:
 
 **Not affected:** EIA's published weekly, monthly and annual averages, and daily prices after February 4, 2015.
 
-**What to do:** use the last complete vintage (September 15, 2026) from the St. Louis Fed's ALFRED archive. The script below retrieves it and appends newer data. In replication files, record the download or vintage date. EIA spot data has always been consistent with Bloomberg data, but this is no longer true. You may just want to get it directly from a primary source, such as Bloomberg.
-
 **Status (updated December 8, 2026):**
 - Reported to EIA on December 7, 2026. EIA replied within a day.
-- EIA's explanation: these spot prices are third-party data that EIA republishes under license. The period with the gaps was covered by an earlier agreement than the current one, which makes regenerating the full daily history difficult. EIA is looking into it and has not given a timeline.
+- EIA's confirmed and provided explanation: the spot prices come from an outside vendor. The period with the gaps was covered by an earlier agreement than the current one, which makes regenerating the full daily history difficult. EIA is looking into it and has not given a timeline.
 - The Henry Hub gap was found on December 8, 2026, after EIA's reply. That reply concerned the petroleum file.
 - As of December 8, 2026, the observations are still missing from the current FRED series.
 
 Thanks to EIA's petroleum data team for the prompt and clear response, and to the St. Louis Fed: the ALFRED archive is why the complete history can still be recovered.
+
+**Note: Confirmed independently.** DataHub documented the same Brent (890) and WTI (743) gaps on October 10, 2026 ([note](https://datahub.io/datapressr/oil-prices)), and restored the 1,768 Henry Hub days in its natural gas dataset on December 6, 2026 ([commit](https://github.com/datasets/natural-gas/commit/a9fdb17)).
+
+**What to do** 
+- Use the last complete vintage (September 15, 2026) from the St. Louis Fed's ALFRED archive. The script below retrieves it and appends newer data.
+- In replication files, record the download or vintage date.
+- While EIA spot data has always been consistent with Bloomberg data, this is no longer true. You may just want to get it directly from a ommercial source, such as Bloomberg.
+- DataHub's note reports that EIA's API (v2, `petroleum/pri/spt`) still returned the missing days in October 2026, but that the daily data has appeared for a few days before disapperaring again, so use with caution. 
 
 ## What Happened
 
@@ -74,7 +80,7 @@ EIA stopped updating these series on April 5, 2024, so this mainly matters for r
 
 ## Quick Start (Recover Clean Daily Series via ALFRED)
 
-Rather than redistributing third-party EIA/Refinitiv spot prices, `check_eia_daily_vintages.py` pulls the last intact official vintage directly from the St. Louis Fed's **ALFRED** archive (`vintage_date=2026-09-15`), appends all newer observations from FRED, reports the missing-day breakdown, and exports clean daily CSVs. **No FRED API key is required.**
+`check_eia_daily_vintages.py` pulls the last intact official vintage directly from the St. Louis Fed's **ALFRED** archive (`vintage_date=2026-09-15`), appends all newer observations from FRED, reports the missing-day breakdown, and exports clean daily CSVs. **No FRED API key is required.**
 
 ```bash
 pip install pandas
@@ -140,3 +146,13 @@ This matters. Even when the object of interest is a monthly average, daily price
 ## Contact
 
 Stephen Snudden, https://stephensnudden.com. If you find other affected daily data, open an issue.
+
+## Source & License
+
+**Source.** U.S. Energy Information Administration, *Spot Prices*: petroleum ([eia.gov/dnav/pet/pet_pri_spt_s1_d.htm](https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm)) and Henry Hub natural gas (`NG_PRI_FUT_S1_D.xls`), retrieved December 2026. Vintages are from the St. Louis Fed's [FRED](https://fred.stlouisfed.org) and [ALFRED](https://alfred.stlouisfed.org).
+
+**Data.** EIA data are a U.S. Government work and in the public domain. EIA allows use and distribution, and asks for an acknowledgement that includes a publication date, e.g. "Source: U.S. Energy Information Administration (Dec 2026)" ([EIA reuse policy](https://www.eia.gov/about/copyrights_reuse.php)). FRED lists these series as "Public Domain: Citation Requested".
+
+**Code and text.** The script and this README are released under the MIT License (see `LICENSE`).
+
+
