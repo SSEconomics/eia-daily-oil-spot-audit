@@ -1,5 +1,14 @@
 """Write the README section on EIA's futures price files.
 
+Author:
+    Stephen Snudden
+    Written with Gemini Neon 4 and Claude Fable 5.2
+
+Links:
+    Website:     https://stephensnudden.com
+    GitHub:      https://github.com/SSEconomics
+    Repository:  https://github.com/SSEconomics/eia-daily-oil-spot-audit
+
 Compares an earlier copy of each EIA futures file with the latest copy and
 counts, for every futures series, the daily prices and the monthly
 observations that are no longer in the file. It also reports how much the
