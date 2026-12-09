@@ -48,6 +48,23 @@ Since the **September 16, 2026** Spot Prices update of the U.S. Energy Informati
 - **Natural gas**: Henry Hub (`DHHNGSP`) is missing 1,768 days between January 22, 1997 and July 12, 2011, 96% of them in 1997 to 2006. It is the largest gap of the 12 series. EIA publishes it in a separate file (`NG_PRI_FUT_S1_D.xls`), and ALFRED dates the loss to the same September 16 update.
 - **Impact on monthly averages**: EIA's published monthly averages (`RBRTEm`, `RWTCm`) were not revised. Anyone computing monthly averages from the current daily files gets historical monthly averages that are off, relative to the complete daily history, by more than `$0.05/bbl` in **104 months for Brent** (max **`$1.41/bbl`** in Sept 2001) and **104 months for WTI** (max **`$1.67/bbl`** in May 2011). For Henry Hub the count is **65 months** (max **`$1.64/MMBtu`** in Feb 2003). End-of-month and mid-month series are affected as well.
 
+## Futures Prices Are Also Affected
+
+EIA's futures files (`PET_PRI_FUT_S1` and `NG_PRI_FUT_S1`) have changed too. The daily files no longer include **9,855 historical daily prices** across all 24 futures series. Unlike the spot prices, the monthly files are affected as well: **272 monthly observations** are gone across 22 series. The remaining prices are unchanged.
+
+**Watch out:** the missing months fall inside the sample and shorten the continuous sample. A single missing month cuts it by 30% for Cushing, OK Crude Oil contract 1.
+
+EIA stopped updating these series on April 5, 2024, so this mainly matters for replication. The futures are not on FRED, so ALFRED cannot restore them. The counts compare copies of EIA's files from May and July 2026 with December 2026 (see `FuturesData/`).
+
+| Futures series | Missing days | Missing months | Monthly sample, May 2026 | Continuous from its end, now | Sample cut by |
+| :--- | ---: | ---: | :--- | :--- | :--- |
+| Cushing, OK Crude Oil (`RCLC1`) | 114 | 1 | 1983-04 to 2024-04 (493) | 1995-07 to 2024-04 (346) | 147 months (30%) |
+| New York Harbor Reformulated RBOB Regular Gasoline (`EER_EPMRR_PE1_Y35NY_DPG`) | 36 | 3 | 2005-12 to 2024-04 (221) | 2013-03 to 2024-04 (134) | 87 months (39%) |
+| New York Harbor No. 2 Heating Oil (`EER_EPD2F_PE1_Y35NY_DPG`) | 1,205 | 39 | 1980-01 to 2024-04 (532) | 2013-10 to 2024-04 (127) | 405 months (76%) |
+| Natural Gas (`RNGC1`) | 96 | 0 | 1994-01 to 2024-04 (364) | 1994-01 to 2024-04 (364) | 0 months (0%) |
+
+*First contract of each product. Futures that stopped trading earlier (New York Harbor Regular Gasoline in 2006 and Mont Belvieu, Tx Propane in 2009) are counted in the totals but not shown. The sample columns count back from the end of the May 2026 sample. `make_futures_section.py` reproduces the table.*
+
 ### Quick Sanity Check
 Count the daily observations in **1994–1995**: a complete file has **505** for Brent and **503** for WTI; a truncated file has **265** and **434**.
 
