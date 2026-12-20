@@ -151,6 +151,9 @@ Stephen Snudden, https://stephensnudden.com. If you find other affected daily da
 
 ## Source & License
 
+[Software v1.0.0](https://github.com/SSEconomics/eia-daily-oil-spot-audit/releases/tag/v1.0.0) · [Citation](CITATION.cff)
+
+
 **Source.** U.S. Energy Information Administration, *Spot Prices*: petroleum ([eia.gov/dnav/pet/pet_pri_spt_s1_d.htm](https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm)) and Henry Hub natural gas (`NG_PRI_FUT_S1_D.xls`), retrieved December 2026. Vintages are from the St. Louis Fed's [FRED](https://fred.stlouisfed.org) and [ALFRED](https://alfred.stlouisfed.org).
 
 **Data.** EIA data are a U.S. Government work and in the public domain. EIA allows use and distribution, and asks for an acknowledgement that includes a publication date, e.g. "Source: U.S. Energy Information Administration (Dec 2026)" ([EIA reuse policy](https://www.eia.gov/about/copyrights_reuse.php)). FRED lists these series as "Public Domain: Citation Requested".

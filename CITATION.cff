@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Cite this release and the underlying EIA, FRED and ALFRED series. Report the vintage and retrieval
+  dates. The MIT license applies to the code and README.
+title: Audit and Recovery of Missing EIA and FRED Daily Spot Prices
+type: software
+authors:
+- family-names: Snudden
+  given-names: Stephen
+  affiliation: Wilfrid Laurier University
+  orcid: https://orcid.org/0000-0002-4033-3235
+version: 1.0.0
+date-released: '2026-12-20'
+repository-code: https://github.com/SSEconomics/eia-daily-oil-spot-audit
+license: MIT
+abstract: A Python script and documentation for comparing daily energy price histories across data vintages
+  and recovering missing observations using ALFRED. The December 2026 audit documents gaps after the September
+  16, 2026 update.
+keywords:
+- EIA
+- FRED
+- ALFRED
+- energy prices
+- data vintages
