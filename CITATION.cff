@@ -9,6 +9,8 @@ authors:
   affiliation: Wilfrid Laurier University
   orcid: https://orcid.org/0000-0002-4033-3235
 version: 1.0.0
+doi: "10.5281/zenodo.25465001"
+commit: "c6796baaaf0566977f95ddc5deeb1c4308312f88"
 date-released: '2026-12-20'
 repository-code: https://github.com/SSEconomics/eia-daily-oil-spot-audit
 license: MIT

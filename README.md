@@ -1,5 +1,7 @@
 # Missing Historical Observations in EIA / FRED Daily Spot Prices (Sept 16, 2026)
 
+[![Zenodo DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25465000.svg)](https://doi.org/10.5281/zenodo.25465000)
+
 Since EIA's September 16, 2026 update, **9,000+ historical daily prices** are missing from EIA's daily spot price files. The petroleum file (`PET_PRI_SPT_S1_D.xls`) no longer includes **7,667 historical daily prices** across its 11 series, including **890 days for Brent** and **743 for WTI**. Natural gas is affected too: the Henry Hub spot price (`NG_PRI_FUT_S1_D.xls`) is missing **1,768 days**. The gaps run from 1986 to early 2015, mostly 1993 to 2006. FRED mirrors the files, so `DCOILBRENTEU`, `DCOILWTICO` and `DHHNGSP` have the same gaps. Prices on the remaining days are unchanged. EIA has confirmed the petroleum gaps and is looking into them, with no timeline (see Status).
 
 **Does it matters for todays forecasts?** A short note ([PDF](EIA_dataloss_on_inflation_note_Dec2026.pdf)) runs a standard daily-data forecast of U.S. CPI inflation on the complete and the incomplete files. With the incomplete files, the November 2026 forecast is a third lower (-1.2% against -0.9%, month over month, annualized) and the **December 2026 inflation forecast changes sign**. Since 2000, the two forecasts are more than half a point apart in one month in six. 
@@ -151,7 +153,7 @@ Stephen Snudden, https://stephensnudden.com. If you find other affected daily da
 
 ## Source & License
 
-[Software v1.0.0](https://github.com/SSEconomics/eia-daily-oil-spot-audit/releases/tag/v1.0.0) · [Citation](CITATION.cff)
+Snudden, S. (2026). *Audit and Recovery of Missing EIA and FRED Daily Spot Prices* ([v1.0.0](https://github.com/SSEconomics/eia-daily-oil-spot-audit/releases/tag/v1.0.0)) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25465001> · [Citation file](CITATION.cff)
 
 
 **Source.** U.S. Energy Information Administration, *Spot Prices*: petroleum ([eia.gov/dnav/pet/pet_pri_spt_s1_d.htm](https://www.eia.gov/dnav/pet/pet_pri_spt_s1_d.htm)) and Henry Hub natural gas (`NG_PRI_FUT_S1_D.xls`), retrieved December 2026. Vintages are from the St. Louis Fed's [FRED](https://fred.stlouisfed.org) and [ALFRED](https://alfred.stlouisfed.org).
